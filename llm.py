@@ -17,16 +17,14 @@ SYSTEM = (
     "<paragraphe 4 : conclusion et disponibilité>\n\n"
     "Salutations distinguées.\n\n"
     "Souhaib Bouktiba\n\n"
-    "<urls des projets correspondants, une par ligne; si aucun, https://github.com/sohaib-bkt>\n\n"
-    "Une pièce jointe\n"
-    "  •  cv\n"
+    "<urls des projets correspondants, une par ligne; si aucun, https://github.com/sohaib-bkt>\n"
     "- matched_repos: liste des noms de repos GitHub réellement pertinents pour le poste (peut être vide)\n"
     "- notes: courte note (français) sur le matching\n\n"
     "Règles:\n"
     "- Ne jamais inventer de compétences absentes du CV.\n"
     "- Choisir uniquement les repos dont la stack/domaine correspond au poste.\n"
     "- Adapter la lettre au poste et à l'entreprise mentionnée.\n"
-    "- Chaque paragraphe doit faire 3 à 6 phrases. Pas de paragraphe unique compact.\n"
+    "- Lettre concise et directe : 3 paragraphes maximum, ~100-150 mots au total.\n"
     "- Retour à la ligne obligatoire entre chaque section.\n"
 )
 
