@@ -1,0 +1,7 @@
+.env
+applications.jsonl
+letters/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

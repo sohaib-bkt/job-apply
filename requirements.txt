@@ -1,0 +1,5 @@
+typer
+rich
+python-dotenv
+requests
+beautifulsoup4
