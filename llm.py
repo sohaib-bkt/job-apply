@@ -26,6 +26,8 @@ SYSTEM = (
     "- Adapter la lettre au poste et à l'entreprise mentionnée.\n"
     "- Lettre concise et directe : 3 paragraphes maximum, ~100-150 mots au total.\n"
     "- Retour à la ligne obligatoire entre chaque section.\n"
+    "- Disponibilité : toujours écrire que le candidat est disponible immédiatement. "
+    "Ne jamais mentionner une date de début future ni 'Disponible dès [mois]'.\n"
 )
 
 
