@@ -7,7 +7,12 @@ import typer
 from rich.console import Console
 from rich.panel import Panel
 
-from config import RESUME_PATH, GITHUB_USERNAME, LOG_PATH
+from pathlib import Path
+from config import GITHUB_USERNAME, LOG_PATH
+CV_DIR = Path(__file__).parent / "cv"
+CV_MAP = {"ai": "CV2.pdf", "dev": "CV3.pdf", "both": "CV1.pdf"}
+def cv_path_for(cv_type):
+    return str(CV_DIR / CV_MAP.get(cv_type, "CV1.pdf"))
 from resume import extract_resume_text
 from scraper import fetch_job_text, extract_email
 from github import fetch_repos
@@ -68,19 +73,26 @@ def run(
         email = typer.prompt("Recruiter email")
     console.print(f"Recipient: {email}")
 
-    resume_path = resume or str(RESUME_PATH)
-    console.print("Loading resume...")
-    resume_text = extract_resume_text(resume_path)
+    console.print("Loading resume (default CV)...")
+    # We'll pick the right CV after LLM analysis; use a placeholder for now.
+    default_resume = resume or str(CV_DIR / "CV1.pdf")
+    resume_text = extract_resume_text(default_resume)
     console.print("Fetching GitHub repos...")
     repos = fetch_repos(GITHUB_USERNAME)
     console.print(f"Found {len(repos)} repos.")
 
     console.print("Generating cover letter (LLM)...")
     data = generate(job_text, resume_text, repos, subject_override=subject)
+    cv_type = data.get("cv_type", "both")
+    resume_path = cv_path_for(cv_type)
+    # Re-extract text from the chosen CV (in case it differs from default).
+    resume_text = extract_resume_text(resume_path)
+    # Regenerate with the chosen CV text for consistency? Keep simple: reuse data.
     subj = data["subject"]
     body = data["cover_letter"]
     matched = data.get("matched_repos", [])
 
+    console.print(f"Selected CV: {Path(resume_path).name} (type: {cv_type})")
     console.print(Panel(
         f"To: {email}\nSubject: {subj}\n\n{body}\n\nAttachment: {resume_path}",
         title="Preview",
