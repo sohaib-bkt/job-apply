@@ -32,10 +32,10 @@ SYSTEM = (
     "- Disponibilité : écrire uniquement 'Je suis disponible immédiatement.' "
     "Ne jamais mentionner de date de début (mois ou année), de durée de stage, "
     "ni la formule 'Disponible dès [mois]'.\n"
-    "- COHÉRENCE OBLIGATOIRE : les projets GitHub mentionnés dans le corps de la lettre "
-    "doivent être EXACTEMENT les mêmes que ceux listés dans matched_repos et dont les URLs "
-    "figurent à la fin. Ne jamais citer un projet dans le texte sans lister son URL, "
-    "et ne jamais lister une URL sans avoir mentionné le projet dans le texte.\n"
+    "- COHÉRENCE OBLIGATOIRE : seuls les projets GitHub (repos) peuvent être mentionnés dans le corps "
+    "ET listés à la fin avec leur URL. Ne jamais mentionner un repo GitHub dans le texte sans "
+    "lister son URL à la fin, et ne jamais lister une URL sans avoir mentionné le projet dans "
+    "le texte. Les projets du CV (non GitHub) peuvent être cités sans URL.\n"
 )
 
 
