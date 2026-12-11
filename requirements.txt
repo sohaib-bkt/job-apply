@@ -3,3 +3,7 @@ rich
 python-dotenv
 requests
 beautifulsoup4
+python-jobspy==1.5.0
+mcp==1.30.0
+tzdata
+pypdf
