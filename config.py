@@ -1,20 +1,24 @@
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 
-load_dotenv()
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+LLM_API_KEY = os.getenv("LLM_API_KEY", "")
+GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "sohaib-bkt")
+LOG_PATH = Path(os.getenv("LOG_PATH", ROOT / "applications.jsonl"))
 
-def _get(key, default=None, required=False):
-    v = os.getenv(key, default)
-    if required and not v:
-        raise SystemExit(f"Missing required env var: {key} (set in .env)")
-    return v
 
-GMAIL_ADDRESS = _get("GMAIL_ADDRESS", required=True)
-GMAIL_APP_PASSWORD = _get("GMAIL_APP_PASSWORD", required=True)
-LLM_BASE_URL = _get("LLM_BASE_URL", "https://api.groq.com/openai/v1")
-LLM_MODEL = _get("LLM_MODEL", "openai/gpt-oss-120b")
-LLM_API_KEY = _get("LLM_API_KEY", "")
-GITHUB_USERNAME = _get("GITHUB_USERNAME", "sohaib-bkt")
-RESUME_PATH = Path(_get("RESUME_PATH", "/home/sohaibbkt/Downloads/cv1-1.pdf"))
-LOG_PATH = Path(_get("LOG_PATH", str(Path(__file__).parent / "applications.jsonl")))
+def queue_path():
+    return Path(os.getenv("JOB_APPLY_DB", ROOT / "job-apply.sqlite3")).expanduser()
+
+
+def gmail_credentials():
+    address = os.getenv("GMAIL_ADDRESS")
+    password = os.getenv("GMAIL_APP_PASSWORD")
+    if not address or not password:
+        raise ValueError("Set GMAIL_ADDRESS and GMAIL_APP_PASSWORD in .env to send.")
+    return address, password.replace(" ", "")
